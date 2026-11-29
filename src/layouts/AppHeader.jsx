@@ -1,4 +1,3 @@
-import { Bold } from "lucide-react";
 import { Link, NavLink } from "react-router";
 
 const navLinks = [
