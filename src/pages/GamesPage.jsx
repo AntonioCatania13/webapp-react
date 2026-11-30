@@ -1,23 +1,52 @@
-import { useEffect } from "react";
-import { useState } from "react"
+import { useState, useEffect } from "react";
+import { Link } from "react-router";
 
 export default function GamesPage() {
+    //memoria per hook
     const [games, setGames] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
+    //hook decisionale in base al parametro nelle []
     useEffect(() => {
+        //chiamata http
         async function fetchGames() {
-            const response = await fetch("http://localhost:3000/games");
-            const data = await response.json();
-            setGames(data);
+            //controllo errori
+            try {
+                const response = await fetch("http://localhost:3000/games");
+                //controllo della risposta
+                if (!response.ok) {
+                    throw new Error("Errore nel caricamento dei giochi");
+                }
+                const data = await response.json(); //conversione dei dati
+                setGames(data);
+            } catch (err) {
+                setError(err.message)
+            } finally {
+                setLoading(false);
+            }
         }
         fetchGames();
-    }, [])
+    }, []); //solo una volta
+
+    if (loading) return <p>Caricamento...</p>;
+    if (error) return (
+    <section className="container">
+        <h1>Lista dei giochi</h1>
+        <div className="alert alert-danger">
+            {error}
+        </div>
+    </section>);
     return(
         <section className="container">
-            <h1>lista dei giochi</h1>
-            <ul>
+            <h1>Lista dei giochi</h1>
+            <ul className="list-unstyled">
                 {games.map((game) => (
-                    <li key={game.id}>{game.name}</li>
+                    <li key={game.id}>
+                        <Link to={`/games/${game.id}`}>{game.name}</Link>, 
+                        {game.playersMin}, 
+                        {game.playersMax}
+                    </li>
                 ))}
             </ul>
         </section>
