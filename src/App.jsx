@@ -1,3 +1,4 @@
+//import per collegare le varie paggine
 import { BrowserRouter, Routes,  Route } from "react-router"
 import HomePage from "./pages/HomePage"
 import GamesPage from "./pages/GamesPage"
@@ -8,9 +9,11 @@ import AppLayout from "./layouts/AppLayout"
 
 function App() {
   return(
+    //componente che permette il cambio di pagine
     <BrowserRouter>
       <Routes>
         <Route element={<AppLayout />}>
+        {/*definizione delle rotte */}
           <Route path="/" element={<HomePage />} />
           <Route path="/games" element={<GamesPage />} />
           <Route path="/games/:id" element={<GameDetailPage />} />

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router";
+import GameCard from "../components/GameCard";
 
 export default function GamesPage() {
     //memoria per hook
@@ -40,15 +40,13 @@ export default function GamesPage() {
     return(
         <section className="container">
             <h1>Lista dei giochi</h1>
-            <ul className="list-unstyled">
+            <div className="row g-3">
                 {games.map((game) => (
-                    <li key={game.id}>
-                        <Link to={`/games/${game.id}`}>{game.name}</Link>, 
-                        {game.playersMin}, 
-                        {game.playersMax}
-                    </li>
+                    <div className="col-12 col-md-6 col-lg-4" key={game.id}>
+                        <GameCard game={game}/>
+                    </div>
                 ))}
-            </ul>
+            </div>
         </section>
     )
 }
