@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import GameCard from "../components/GameCard";
+import Loader from "../components/ui/Loader";
 
 export default function GamesPage() {
     //memoria per hook
@@ -29,7 +30,6 @@ export default function GamesPage() {
         fetchGames();
     }, []); //solo una volta
 
-    if (loading) return <p>Caricamento...</p>;
     if (error) return (
     <section className="container">
         <h1>Lista dei giochi</h1>
@@ -40,6 +40,9 @@ export default function GamesPage() {
     return(
         <section className="container">
             <h1>Lista dei giochi</h1>
+
+            {loading && <Loader />}
+            {/*{error && }*/}
             <div className="row g-3">
                 {games.map((game) => (
                     <div className="col-12 col-md-6 col-lg-4" key={game.id}>
