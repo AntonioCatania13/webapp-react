@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import GameCard from "../components/GameCard";
 import Loader from "../components/ui/Loader";
+import Alert from "../components/ui/Alert";
 
 export default function GamesPage() {
     //memoria per hook
@@ -42,7 +43,7 @@ export default function GamesPage() {
             <h1>Lista dei giochi</h1>
 
             {loading && <Loader />}
-            {/*{error && }*/}
+            {error && <Alert message={error}/>}
             <div className="row g-3">
                 {games.map((game) => (
                     <div className="col-12 col-md-6 col-lg-4" key={game.id}>
