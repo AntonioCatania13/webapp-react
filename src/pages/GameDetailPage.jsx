@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useState } from "react"
 import { useParams } from "react-router"
+import { Link } from "react-router"
 import { backendApi } from "../libs/vars" 
 import Loader from "../components/ui/Loader";
 import Alert from "../components/ui/Alert";
@@ -50,7 +51,7 @@ export default function GameDetailPage() {
                     <li>Categoria {game.category.name}</li>
                 </ul>
                 {game.description && <p>{game.description }</p>}
-
+                <Link to="/games" className="btn btn-outline-dark rounded-3">Torna alla lista</Link>
             </article>
             }
         </section>
