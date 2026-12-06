@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { backendApi } from "../libs/vars";
 import GameCard from "../components/GameCard";
 import Loader from "../components/ui/Loader";
 import Alert from "../components/ui/Alert";
@@ -15,7 +16,7 @@ export default function GamesPage() {
         async function fetchGames() {
             //controllo errori
             try {
-                const response = await fetch("http://localhost:3000/games");
+                const response = await fetch(`${backendApi}games`);
                 //controllo della risposta
                 if (!response.ok) {
                     throw new Error("Errore nel caricamento dei giochi");
@@ -30,14 +31,6 @@ export default function GamesPage() {
         }
         fetchGames();
     }, []); //solo una volta
-
-    if (error) return (
-    <section className="container">
-        <h1>Lista dei giochi</h1>
-        <div className="alert alert-danger">
-            {error}
-        </div>
-    </section>);
     return(
         <section className="container">
             <h1>Lista dei giochi</h1>
