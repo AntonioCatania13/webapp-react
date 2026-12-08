@@ -16,6 +16,7 @@ export default function GamesPage() {
         async function fetchGames() {
             //controllo errori
             try {
+                //indirzzo di chiamata
                 const response = await fetch(`${backendApi}games`);
                 //controllo della risposta
                 if (!response.ok) {
@@ -36,7 +37,7 @@ export default function GamesPage() {
             <h1>Lista dei giochi</h1>
 
             {loading && <Loader />}
-            {error && <Alert message={error}/>}
+            {error && <Alert message={error} />}
             <div className="row g-3">
                 {games.map((game) => (
                     <div className="col-12 col-md-6 col-lg-4" key={game.id}>
