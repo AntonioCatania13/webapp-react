@@ -170,6 +170,25 @@ console.log(formData)
             onChange={handleChange}
             />
         </div>
+        <div className="mb-3">
+            <label htmlFor="categoryId" className="form-label">
+                Categoria
+            </label>
+            <select 
+            id="categoryId"
+            name="categoryId"
+            className="form-select"
+            value={formData.categoryId}
+            onChange={handleChange}
+            >
+            <option value="" disabled>Scegli una categoria</option>
+            {categories.map((category) => (
+                <option key={category.id} value={category.id}>
+                    {category.name}
+                </option>
+            ))}
+            </select>
+        </div>
       </form>
     </section>
   );
